@@ -1,6 +1,48 @@
 {
- "generated_at": "2026-12-05T12:53:39+00:00",
+ "generated_at": "2026-12-06T12:51:01+00:00",
  "articles": [
+  {
+   "pmid": "43142257",
+   "title": "Colorectal cancer spread at diagnosis, oncological treatment and mortality in people with and without severe mental illness across New South Wales, Australia.",
+   "journal": "Aust N Z J Psychiatry",
+   "authors": "Bull C, Spilsbury K, Lawrence D, et al.",
+   "pub_date": "2026-12-05",
+   "abstract": "BACKGROUND: People with severe mental illness experience higher mortality from colorectal cancer despite a similar or lower incidence than the general population. They are also less likely to receive oncological treatment, but most studies lack data on cancer spread at diagnosis. AIM: To compare colorectal cancer spread, oncological treatment and mortality between people with and without severe mental illness eligible for Australia's National Bowel Cancer Screening Program. METHOD: Linked administrative health data identified individuals with and without severe mental illness, diagnosed with colorectal cancer in New South Wales between 1 August 2006 and 31 December 2017. Severe mental illness was defined as ⩾1 year of atypical antipsychotic or lithium use before diagnosis. The comparison group had no prior antidepressant use. Outcomes were colorectal cancer spread at diagnosis; treatment within 1 year; and all-cause and colorectal cancer-specific mortality. Subgroup analyses examined rectal cancers. RESULTS: The cohort included 616 people with severe mental illness and 15,585 without. Those with severe mental illness had a higher risk of distant-spread colorectal cancer (adjusted relative risk = 1.20; 95% confidence interval: 1.05-1.38) and a lower likelihood of surgical resection within 1 year (adjusted relative risk = 0.96; 95% confidence interval: 0.92-1.00). All-cause mortality was higher (adjusted hazard ratio = 1.13; 95% confidence interval: 1.01-1.26), while colorectal",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43142257/",
+   "category": "Research",
+   "score": 10,
+   "summary": "BACKGROUND: This retrospective cohort study examined whether people with severe mental illness (SMI) in New South Wales, Australia, present with more advanced colorectal cancer, receive less oncological treatment, and have higher mortality than those without SMI. The study used linked administrative data from 2006–2017, defining SMI by ≥1 year of atypical antipsychotic or lithium use before diagnosis.\n\nFINDINGS: The cohort included 616 people with SMI and 15,585 without. Those with SMI had a higher risk of distant-spread colorectal cancer (adjusted RR 1.20, 95% CI 1.05–1.38) and a slightly lower likelihood of surgical resection within 1 year (adjusted RR 0.96, 95% CI 0.92–1.00). All-cause mortality was higher in the SMI group (adjusted HR 1.13, 95% CI 1.01–1.26), but colorectal cancer-specific mortality did not differ significantly after adjusting for cancer spread (adjusted HR 1.05, 95% CI 0.90–1.22). Among rectal cancers, SMI was associated with lower rates of sphincter-sparing procedures (adjusted RR 0.80, 95% CI 0.66–0.97).\n\nINTERPRETATION: The evidence suggests that people with SMI are more likely to present with advanced colorectal cancer and receive less aggressive surgical treatment, with modestly higher all-cause mortality. However, the study’s observational design limits causal inference; residual confounding (e.g., lifestyle, comorbidities) and lack of data on treatment intent or quality may bias results. The absence of a significant difference in cancer-specific mortality after adjustment for spread suggests that delayed presentation, rather than treatment disparities alone, may drive worse outcomes. The study’s reliance on proxy definitions for SMI and administrative data may also affect accuracy.\n\nCLINICAL RELEVANCE: These findings support earlier cancer detection and tailored treatment pathways for people with SMI, particularly in colorectal cancer screening and perioperative care. Clinicians should be alert to potential delays in diagnosis and advocate for equitable access to surgical and oncological interventions. However, further research is needed to determine whether targeted interventions can improve outcomes.",
+   "summarized": 1,
+   "added": "2026-12-06"
+  },
+  {
+   "pmid": "43141296",
+   "title": "Mechanism-aligned ketamine therapy for treatment-resistant depression: a 2026 update-toward an integrative mechanistic framework for clinical translation.",
+   "journal": "Front Psychiatry",
+   "authors": "Muscat SA, Hartelius G",
+   "pub_date": "2026-11-20",
+   "abstract": "Ketamine is increasingly understood to exert therapeutic effects through multiple interacting biological and experiential processes rather than a single pharmacological mechanism. In treatment-resistant depression (TRD), where conventional monoaminergic antidepressants often fail, ketamine's rapid effects are thought to emerge through the coordinated, temporally structured engagement of five interacting domains: NMDAR modulation, neuroplastogenic processes, anti-inflammatory signaling, entropic brain state modulation, and psychedelic/mystical phenomenology. Building on the previously proposed systems-level model, this narrative review integrates foundational mechanistic evidence with peer-reviewed research published through April 2026, with particular emphasis on advances since the 2021 framework. It further considers how chronic stress, developmental trauma, and attachment disruption may shape treatment resistance and influence response across major depressive disorder, posttraumatic stress disorder, suicidality, and related refractory conditions; these developmental and relational factors are conceptualized as cross-cutting substrates of treatment resistance rather than as a sixth mechanism of ketamine action. By aligning ketamine's biological and experiential effects with therapeutic context, psychotherapy, and structured integration, the proposed framework offers a clinically interpretable perspective to inform future research and support more individualized, durable, and",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43141296/",
+   "category": "Research",
+   "score": 6,
+   "summary": "BACKGROUND: This 2026 narrative review updates a systems-level mechanistic framework for ketamine therapy in treatment-resistant depression (TRD), integrating biological and experiential processes across five domains (NMDAR modulation, neuroplasticity, anti-inflammatory signaling, brain-state modulation, and psychedelic experience). It synthesizes research through April 2026 to guide individualized, mechanism-aligned treatment approaches and future research directions.\n\nFINDINGS: The review proposes that ketamine’s antidepressant effects arise from coordinated engagement of five interacting domains rather than a single mechanism. It highlights how chronic stress, developmental trauma, and attachment disruption may contribute to treatment resistance across conditions such as major depressive disorder, PTSD, and suicidality. The framework emphasizes aligning ketamine’s biological and experiential effects with psychotherapy and structured integration to enhance durability of response. Safety considerations are framed as integral to mechanism-aligned care.\n\nINTERPRETATION: As a narrative review, this work synthesizes existing mechanistic and clinical literature without new empirical data, limiting causal inference. The proposed framework is conceptually coherent and clinically plausible but remains untested in controlled trials. Key limitations include reliance on selective literature integration, lack of quantitative effect estimates, and absence of patient-level outcome data. The model’s value lies in generating testable hypotheses for future research rather than guiding current practice.\n\nCLINICAL RELEVANCE: This framework offers a structured, theory-driven approach to ketamine therapy in TRD but does not yet provide evidence to change clinical protocols. Clinicians may use it to inform individualized treatment planning and psychotherapy integration, while awaiting empirical validation of its predictive utility and safety parameters.",
+   "summarized": 1,
+   "added": "2026-12-06"
+  },
+  {
+   "pmid": "43141988",
+   "title": "A guideline for case reports in psychiatry from India (CRIMP) - Now in the equator network!",
+   "journal": "Indian J Psychiatry",
+   "authors": "Sarkhel S",
+   "pub_date": "2026-11-19",
+   "abstract": "",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43141988/",
+   "category": "Guidelines",
+   "score": 5,
+   "summary": "",
+   "summarized": 0,
+   "added": "2026-12-06"
+  },
   {
    "pmid": "43132782",
    "title": "Parameter-dependent behavioral effects of electroconvulsive stimulation in rats: a systematic review and meta-analysis.",
