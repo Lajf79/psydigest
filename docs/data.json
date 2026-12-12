@@ -1,6 +1,62 @@
 {
- "generated_at": "2026-12-11T20:26:05+00:00",
+ "generated_at": "2026-12-12T19:14:17+00:00",
  "articles": [
+  {
+   "pmid": "43167810",
+   "title": "Inconsistent evidence on the impact of lay worker-delivered psychosocial interventions on substance use, mental health and quality of life among people who use illicit drugs outside healthcare settings: a systematic review.",
+   "journal": "Subst Abuse Treat Prev Policy",
+   "authors": "Trang NT, Lux L, Diep NB, et al.",
+   "pub_date": "2026-09-19",
+   "abstract": "BACKGROUND: People who use illicit drugs often avoid formal healthcare due to stigma and legal concerns. Lay worker-delivered interventions outside clinical settings offer an accessible alternative. This review evaluated the effectiveness of such interventions on substance use, mental health, and quality of life and explored the patterns across intervention characteristics, target populations and effectiveness. METHOD: We included original studies with trial and pre-post designs. We searched PubMed, Cochrane CENTRAL, Embase, APA PsycINFO, trial registries and conducted citation searches. Title and abstract screening was assisted by machine learning; full-text screening, data extraction and risk of bias assessment were conducted independently by two reviewers. Findings were synthesized using a narrative approach. RESULTS: Thirteen studies met inclusion criteria: eight targeting people who use drugs in general, two focusing on women, two on men who have sex with men and one on chronic pain patients. Most studies were US-based with one study from a low-and-middle-income country. Risk of bias was low in one study, moderate in seven and high in five. Outcomes were synthesised based on the eight studies with low or moderate risk of bias (six randomised controlled trials and two pre-post studies). Substance use outcomes improved significantly in most studies; mental health outcomes also improved but rarely reached statistical significance. However, evidence on the additional benefit",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43167810/",
+   "category": "Research",
+   "score": 19,
+   "summary": "BACKGROUND: The review asks whether psychosocial interventions delivered by lay workers outside formal healthcare improve substance use, mental health, or quality of life among people who use illicit drugs. It synthesizes trials and pre–post studies to judge effectiveness and identify which intervention features matter.\n\nFINDINGS: Thirteen studies were included; eight with low or moderate risk of bias contributed to synthesis (six RCTs, two pre–post). Substance-use outcomes improved in most studies, while mental health gains were smaller and rarely statistically significant. Three RCTs reported statistically significant benefits of lay-worker components (p = 0.015 and p = 0.03; significance not specified in the third), whereas three others found no significant differences. Interventions with positive findings tended to be brief, structured harm-reduction programs.\n\nINTERPRETATION: Confidence in the evidence is limited by small sample sizes, heterogeneous populations, and a high proportion of studies at high risk of bias. The inconsistent results and lack of clear patterns across subgroups mean that any observed benefits could be due to chance or study design rather than the lay-worker component itself. Larger, well-controlled trials with longer follow-up and better retention are needed before firm conclusions can be drawn.\n\nCLINICAL RELEVANCE: At present, there is insufficient high-quality evidence to recommend lay worker-delivered psychosocial interventions outside healthcare settings as reliably superior to usual care for improving substance use or mental health outcomes in this population.",
+   "summarized": 1,
+   "added": "2026-12-12"
+  },
+  {
+   "pmid": "43173585",
+   "title": "Effects of Physical Exercise on Adults with Attention-Deficit/Hyperactivity Disorder: A Systematic Review and Meta-Analysis.",
+   "journal": "Healthcare (Basel)",
+   "authors": "Pan X, Li Y, Wu R, et al.",
+   "pub_date": "2026-11-24",
+   "abstract": "BACKGROUND: Physical exercise has been proposed as a potential non-pharmacological intervention for adults with attention-deficit/hyperactivity disorder (ADHD). However, evidence remains uncertain regarding its effects across cognitive, psychological, and functional domains, particularly when distinguishing immediate responses to acute exercise from sustained benefits of chronic training. METHODS: Six electronic databases were searched from inception to 14 August 2026, supplemented by additional sources. Eligible studies included adults with clinically diagnosed ADHD or elevated symptoms identified using validated screening instruments. Acute and chronic exercise interventions were evaluated separately. Acute-exercise effects were synthesized using three-level random-effects meta-analysis with Hedges' g, accounting for correlated sampling errors and applying participant-sample-clustered robust variance estimation (CR2). Outcomes with insufficient independent samples and chronic exercise findings were synthesized narratively. Risk of bias and certainty of evidence were assessed using design-appropriate tools and GRADE, respectively. RESULTS: Twenty-three reports were included (15 acute and eight chronic). The primary acute meta-analysis comprised 75 effect sizes from ten reports representing seven conservatively linked participant-sample clusters. Pooled effects were not statistically significant for executive function (g = 0.26, 95% CI: -0.01 to 0.53), attention (g = 0.13, 95",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43173585/",
+   "category": "Research",
+   "score": 17,
+   "summary": "BACKGROUND: This systematic review and meta-analysis examined whether physical exercise (acute or chronic) improves cognitive, psychological, or functional outcomes in adults with ADHD, addressing uncertainty in the evidence base.\n\nFINDINGS: The acute-exercise meta-analysis included 75 effect sizes from 10 reports (7 participant clusters). No significant pooled effects were found for executive function (g = 0.26, 95% CI: -0.01 to 0.53), attention (g = 0.13, 95% CI: -0.06 to 0.31), or psychological outcomes (g = 0.40, 95% CI: -0.13 to 0.93). Inhibitory control was also uncertain (g = 0.19, 95% CI: -0.21 to 0.60). Processing speed showed a nominally significant improvement (g = 0.39, 95% CI: 0.03 to 0.75), but this was based on limited data. Chronic exercise findings were inconsistent and could not be pooled quantitatively. The overall certainty of evidence was rated as very low across all domains.\n\nINTERPRETATION: The evidence base is weak due to small, heterogeneous studies, reliance on surrogate outcomes, and high risk of bias. The nominal finding for processing speed should be interpreted cautiously given the limited independent samples and sensitivity to analytical assumptions. No firm conclusions can be drawn about the efficacy of exercise in adults with ADHD, and larger, well-controlled trials with clinically meaningful endpoints are needed.\n\nCLINICAL RELEVANCE: Exercise cannot be recommended as a standalone treatment for adult ADHD based on current evidence. Clinicians may still encourage physical activity for general health, but should not expect specific ADHD symptom relief until higher-quality trials demonstrate benefit.",
+   "summarized": 1,
+   "added": "2026-12-12"
+  },
+  {
+   "pmid": "43167658",
+   "title": "Unique challenges, unique solutions: end-user designed strategies to improve PTSD treatment initiation in U.S. Special Operations Forces.",
+   "journal": "BMC Public Health",
+   "authors": "Miles SR, Garcia AM, Schneider T, et al.",
+   "pub_date": "2026-09-22",
+   "abstract": "BACKGROUND: Despite the effectiveness of evidence-based psychotherapies for posttraumatic stress disorder (PTSD), uptake of treatment remains particularly challenging for some subgroups at high risk for PTSD. United States (U.S.) Special Operations Forces (SOF) Operators/Enablers are exposed to military-related trauma at elevated rates compared with conventional forces and have similar levels of PTSD. Yet, little is known about factors that affect PTSD treatment initiation among SOF personnel. This manuscript presents the qualitative findings from a sequential mixed-methods study that sought to generate culturally appropriate solutions to overcome barriers and support facilitators of PTSD treatment initiation in SOF. METHODS: Purposeful sampling was used to recruit 24 Operators/Enablers from all SOF components who completed the survey portion of this mixed-method study. Semi-structured interviews were conducted to identify system-level solutions that the Department of War could implement to reduce barriers and support facilitators of PTSD treatment initiation. We used rapid coding and linked potential solutions to barriers and facilitators that SOF identified through surveys. RESULTS: SOF generated 32 specific solutions that were grouped into 5 categories of objectives (ultimate goals) for SOF leadership to implement to increase treatment initiation. Most solutions addressed more than one barrier and/or facilitator simultaneously and had multiple targets. The objectives were:",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43167658/",
+   "category": "Research",
+   "score": 5,
+   "summary": "BACKGROUND: Despite the effectiveness of evidence-based psychotherapies for posttraumatic stress disorder (PTSD), uptake of treatment remains particularly challenging for some subgroups at high risk for PTSD. United States (U.S.) Special Operations Forces (SOF) Operators/Enablers are exposed to military-related trauma at elevated rates compared with conventional forces and have similar levels of PTSD. Yet, little is known about factors that affect PTSD treatment initiation among SOF personnel.",
+   "summarized": 0,
+   "added": "2026-12-12"
+  },
+  {
+   "pmid": "43167673",
+   "title": "Efficacy of repetitive transcranial magnetic stimulation for improving motor and cognitive function in elderly patients after stroke.",
+   "journal": "BMC Neurol",
+   "authors": "Zhao LH, Zhang Y, Zhang N, et al.",
+   "pub_date": "2026-08-26",
+   "abstract": "BACKGROUND: Stroke is a leading cause of long-term disability in older adults. Motor impairment often co-occurs with post-stroke cognitive impairment (PSCI), limiting independence and rehabilitation responsiveness. Repetitive transcranial magnetic stimulation (rTMS) is a noninvasive neuromodulation technique that may enhance recovery when combined with conventional rehabilitation. METHODS: This retrospective cohort study enrolled consecutive stroke patients aged ≥ 65 years who received rehabilitation between June 2021 and June 2025. Participants received conventional rehabilitation alone (control, n = 163) or conventional rehabilitation plus sequential dual-target rTMS (rTMS, n = 151) for 4 weeks (20 sessions; ipsilesional primary motor cortex [M1] followed by left dorsolateral prefrontal cortex [DLPFC]). The prespecified primary outcome was the change in the 100-point Fugl-Meyer Assessment motor score (FMA) from baseline (T0) to the end of treatment (T1). Global cognition (Abbreviated Mental Test Score [AMTS]), activities of daily living (Modified Barthel Index [MBI]), disability (modified Rankin Scale [mRS]), 3-month outcomes (T2), and safety were secondary or exploratory outcomes. Confounding was addressed using multivariable regression and stabilized inverse-probability-of-treatment weighting (IPTW). RESULTS: The groups were broadly similar at baseline, although modest imbalances in BMI and education category were identified by standardized differences and were included i",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43167673/",
+   "category": "Research",
+   "score": 5,
+   "summary": "BACKGROUND: Stroke is a leading cause of long-term disability in older adults. Motor impairment often co-occurs with post-stroke cognitive impairment (PSCI), limiting independence and rehabilitation responsiveness. Repetitive transcranial magnetic stimulation (rTMS) is a noninvasive neuromodulation technique that may enhance recovery when combined with conventional rehabilitation. METHODS: This retrospective cohort study enrolled consecutive stroke patients aged ≥ 65 years who received rehabilitation between June 2021 and June 2025.",
+   "summarized": 0,
+   "added": "2026-12-12"
+  },
   {
    "pmid": "43167420",
    "title": "Exercise as a candidate neuroimmune modulator in depression: integrating molecular mechanisms and clinical translation.",
