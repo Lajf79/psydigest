@@ -1,6 +1,34 @@
 {
- "generated_at": "2026-12-25T11:18:35+00:00",
+ "generated_at": "2026-12-26T10:48:03+00:00",
  "articles": [
+  {
+   "pmid": "43242217",
+   "title": "Nutritional Screening in Mental Health and Learning Disability Inpatient Services: Dietitians' Perspectives on Practices, Barriers and Tool Suitability.",
+   "journal": "J Hum Nutr Diet",
+   "authors": "Smith S, Leong A, Burke G, et al.",
+   "pub_date": "2027-01-01",
+   "abstract": "INTRODUCTION: People with severe mental illness (SMI) and learning disabilities (LD) experience significant health inequalities, with diet-related conditions contributing substantially to early and preventable death. Despite high levels of nutritional risk, the presence and effectiveness of nutritional screening in mental health (MH) and LD settings remains under-researched. This study aimed to investigate nutritional screening practices in UK inpatient MH and LD services from the perspectives of dietitians. METHODS: A cross-sectional mixed-methods study was conducted using a novel 22-question online survey. Data were collected via the British Dietetic Association Mental Health Specialist Group (April-June 2025). Quantitative data were analysed descriptively and qualitative data were analysed using reflexive thematic analysis. Findings were integrated and presented thematically. Ethical approval was granted by Teesside University (2025Mar26544). RESULTS: Forty-seven dietitians participated, most with substantial dietetic experience, from a range of MH settings. Screening practices were widely established and supported by policy and audit. However, participants reported low confidence in screening translating into meaningful patient care. Barriers to screening included appropriateness of available tools, time constraints, difficulty engaging distressed patients and poor prioritisation of physical health. Digital integration and wider infrastructure were also important. Dietiti",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43242217/",
+   "category": "Research",
+   "score": 7,
+   "summary": "BACKGROUND: The study examined nutritional screening practices in UK inpatient mental health (MH) and learning disability (LD) services from dietitians' perspectives, addressing a gap in research on how screening tools perform in these high-risk populations.\n\nFINDINGS: Forty-seven dietitians completed a 22-question mixed-methods survey. Screening was widely implemented but perceived as ineffective in driving patient care, with barriers including tool inappropriateness, time constraints, and poor prioritisation of physical health. Existing tools like MUST were criticised for not capturing broader nutritional risks in MH/LD populations, leading some services to use unvalidated bespoke tools. Dietitians rarely conducted screening directly, often delegating to nursing staff who were perceived to undervalue the process.\n\nINTERPRETATION: This cross-sectional survey provides insight into systemic barriers to effective nutritional screening in MH/LD settings but is limited by its small sample size (n=47), lack of validation of the survey tool, and reliance on subjective perceptions rather than objective outcomes. The findings align with prior literature but do not establish causality or quantify the impact of screening on patient outcomes. The call for further evaluation of MH-specific tools (e.g., SANSI, NutriMental Screener) is reasonable, but the study does not resolve tool suitability or implementation challenges.\n\nCLINICAL RELEVANCE: Current nutritional screening practices in MH/LD inpatient services may not translate into meaningful clinical action. Clinicians should be cautious about adopting unvalidated bespoke tools and instead advocate for validated tools, clear care pathways, and organisational support to improve screening effectiveness.",
+   "summarized": 1,
+   "added": "2026-12-26"
+  },
+  {
+   "pmid": "43241930",
+   "title": "Acute dystonia presenting with anterocollis and anterocaput during cyamemazine treatment.",
+   "journal": "BMJ Case Rep",
+   "authors": "Cândido M, Canhoto G, Mendes Ferreira V, et al.",
+   "pub_date": "2026-12-25",
+   "abstract": "A woman in her sixth decade with bipolar disorder, previously stable on lithium, developed acute extrapyramidal symptoms while receiving cyamemazine. She presented with severe neck stiffness, involuntary forward flexion of the head (anterocollis and anterocaput), resting tremor, bradykinesia and festinating gait. Investigations excluded acute structural causes and revealed hypokalaemia and elevated creatine kinase. Cyamemazine was discontinued and replaced with olanzapine, followed by a gradual switch to quetiapine due to its lower extrapyramidal risk. Quetiapine was titrated to 600 mg/day. Dystonia and parkinsonism resolved completely within 2 weeks, and mood symptoms remained stable at 3-month follow-up. This case describes an unusual presentation of cervical dystonia during treatment with cyamemazine. Although the temporal sequence raises the possibility of a drug-related movement disorder, an association with cyamemazine cannot be established from this case alone. Early recognition of such presentations and consideration of potential medication-related and alternative causes may help guide clinical management.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43241930/",
+   "category": "Research",
+   "score": 6,
+   "summary": "BACKGROUND: A case report describes a woman in her 50s with bipolar disorder who developed severe anterocollis/anterocaput, tremor, bradykinesia and gait disturbance while taking cyamemazine, an antipsychotic rarely used outside France.\n\nFINDINGS: Symptoms emerged after starting cyamemazine, with hypokalaemia and elevated creatine kinase noted. Discontinuation and switch to olanzapine followed by quetiapine led to complete resolution of movement symptoms within two weeks; mood remained stable at three-month follow-up.\n\nINTERPRETATION: As a single case report, causality cannot be inferred; the temporal association is suggestive but other causes (e.g., lithium, metabolic disturbance) were not fully excluded. The rapid resolution after drug change supports a drug-induced aetiology, yet the evidence is anecdotal and not generalisable.\n\nCLINICAL RELEVANCE: Clinicians should be alert to acute cervical dystonia and parkinsonism when initiating or up-titrating cyamemazine; switching to a lower-risk antipsychotic such as quetiapine may resolve symptoms, but this report alone does not mandate a change in practice.",
+   "summarized": 1,
+   "added": "2026-12-26"
+  },
   {
    "pmid": "43237485",
    "title": "Clinical Predictors of Response to Maintenance Treatment With Valproate or Lamotrigine: A Systematic Review.",
