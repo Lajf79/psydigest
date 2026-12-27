@@ -1,6 +1,34 @@
 {
- "generated_at": "2026-12-26T10:48:03+00:00",
+ "generated_at": "2026-12-27T10:56:30+00:00",
  "articles": [
+  {
+   "pmid": "43242913",
+   "title": "Efficacy and safety of pharmacological treatments for sleep problems in ADHD: A systematic review.",
+   "journal": "J Psychiatr Res",
+   "authors": "Cao Y, Chen J, Ma L, et al.",
+   "pub_date": "2026-12-21",
+   "abstract": "Attention-deficit/hyperactivity disorder (ADHD) is commonly associated with sleep problems, which are linked to worsened symptoms, emotional difficulties, impaired academic performance, and reduced quality of life. Although pharmacological treatments are frequently used, direct evidence comparing their efficacy and safety remains limited. In this systematic review, we conducted a comprehensive search of electronic databases from inception to 2026 to evaluate the effectiveness and tolerability of drug interventions for ADHD-related sleep problems, including 16 studies with a total of 1313 participants. Sleep outcomes assessed included sleep onset, total sleep time, sleep continuity, and adverse effects, measured via questionnaires, sleep diaries, actigraphy, or polysomnography. The results showed that melatonin and ramelteon improved sleep onset and duration with mild side effects. Clonidine facilitated sleep but caused sedation. Guanfacine and hypnotics demonstrated short-term benefits, L-DOPA was effective for restless legs syndrome/periodic limb movements in sleep (RLS/PLMS), while L-theanine and methylphenidate showed limited efficacy. Longer-term use was associated with more stable outcomes. Available evidence suggests that melatonin and ramelteon may improve selected sleep outcomes, primarily in children and adolescents with ADHD, but the evidence is heterogeneous and adult data remain scarce. Further well-designed trials are needed to establish age-specific efficacy and",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43242913/",
+   "category": "Research",
+   "score": 14,
+   "summary": "BACKGROUND: This systematic review examined pharmacological treatments for sleep problems in ADHD, a common comorbidity linked to worse outcomes. Sixteen studies (n=1,313) were included to assess efficacy and safety across sleep parameters.\n\nFINDINGS: Melatonin and ramelteon improved sleep onset and duration with mild side effects (effect sizes not reported). Clonidine facilitated sleep but caused sedation. Guanfacine and hypnotics showed short-term benefits, L-DOPA was effective for RLS/PLMS, while L-theanine and methylphenidate had limited efficacy. Longer-term use yielded more stable outcomes. Evidence was strongest in children/adolescents; adult data were scarce.\n\nINTERPRETATION: The evidence base is heterogeneous, with small samples and varied methodologies limiting certainty. No RCTs directly compared treatments, and effect sizes were not reported, precluding assessment of clinical significance. Funding sources and risk of bias were not addressed in the abstract. Findings suggest melatonin/ramelteon may be first-line for pediatric ADHD-related insomnia, but adult efficacy remains uncertain.\n\nCLINICAL RELEVANCE: Melatonin or ramelteon may be considered for sleep onset/duration issues in children/adolescents with ADHD, with clonidine/guanfacine reserved for refractory cases due to sedation risks. Adults require further evidence before routine use. Standardized, long-term trials are needed to guide practice.",
+   "summarized": 1,
+   "added": "2026-12-27"
+  },
+  {
+   "pmid": "43242449",
+   "title": "Autistic adults' experiences of mental health therapy and preferences for an autism-specific group program.",
+   "journal": "J Neuropsychol",
+   "authors": "Fisher CA, Pieters J, Tsang E, et al.",
+   "pub_date": "2026-12-26",
+   "abstract": "Autistic adults experience high rates of co-occurring mental health conditions. This study sought to explore mental health therapy experiences of recently diagnosed autistic adults in a private mental health clinic, and gauge their interest in, and ideas for, an autism-specific mental health group program. Ten adults (20-52 years) participated in semi-structured qualitative interviews. Content analysis of the data was undertaken, and recruitment was concluded after data saturation was reached. Participants described diverse previous experiences with mental health therapy, with engagement shaped by sensory needs, masking, group dynamics, and the therapist-client relationship. Most expressed strong interest in an autism-specific group program, valuing shared identity, predictable structure, and practical logistical considerations. Preferred content included autism and neurodiversity education, emotional and sensory regulation, interpersonal skills, and selected therapy modalities of DBT, art therapy, and sensory modulation. Participants also identified concerns and facilitators for engagement, including social anxiety, sensory comfort, psychological safety needs, group diversity, and the value of optional 1:1 support. The results were used to adjust clinical practice at the service and to develop a draft group program outline. This outline was then further refined via consumer focus groups in the next phase of co-design of the broader study project. These insights directly info",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43242449/",
+   "category": "Research",
+   "score": 5,
+   "summary": "Autistic adults experience high rates of co-occurring mental health conditions. This study sought to explore mental health therapy experiences of recently diagnosed autistic adults in a private mental health clinic, and gauge their interest in, and ideas for, an autism-specific mental health group program. Ten adults (20-52 years) participated in semi-structured qualitative interviews. Content analysis of the data was undertaken, and recruitment was concluded after data saturation was reached.",
+   "summarized": 0,
+   "added": "2026-12-27"
+  },
   {
    "pmid": "43242217",
    "title": "Nutritional Screening in Mental Health and Learning Disability Inpatient Services: Dietitians' Perspectives on Practices, Barriers and Tool Suitability.",
