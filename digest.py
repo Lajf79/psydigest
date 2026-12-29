@@ -565,10 +565,12 @@ def fallback_summary(article: dict) -> str:
     text = article.get("abstract") or ""
     if not text:
         return "(No abstract available — see the original article.)"
-    snippet = text[:600]
-    if len(text) > 600:
+    # Structured abstracts (BACKGROUND/METHODS/RESULTS/CONCLUSIONS) need
+    # more than 600 chars so they do not break off mid-methods.
+    snippet = text[:1200]
+    if len(text) > 1200:
         cut = snippet.rfind(". ")
-        if cut > 120:
+        if cut > 400:
             snippet = snippet[: cut + 1]
         else:
             snippet += " […]"
@@ -767,8 +769,8 @@ function summaryHtml(s) {
   for (let line of String(s).split('\\n')) {
     line = line.trim();
     if (!line) continue;
-    const m = line.match(/^(BACKGROUND|FINDINGS|INTERPRETATION|CLINICAL RELEVANCE)\\s*:\\s*(.+)$/i);
-    if (m) out.push('<p><b>' + m[1].toUpperCase() + ':</b> ' + esc(m[2]) + '</p>');
+    const m = line.match(/^([A-Z][A-Z &\\-/]{2,40})\\s*:\\s*(.+)$/);
+    if (m) out.push('<p><b>' + esc(m[1]) + ':</b> ' + esc(m[2]) + '</p>');
     else out.push('<p>' + esc(line) + '</p>');
   }
   return out.join('');
@@ -782,6 +784,7 @@ function card(a) {
     '<span class="meta">' + esc(a.authors) + (a.journal ? ' · ' + esc(a.journal) : '') +
     (date ? ' · ' + esc(date) : '') + '</span><br>' +
     '<span class="tag">' + tag + '</span> <span class="pill">relevance ' + a.score + '</span>' +
+    (a.summarized ? '' : ' <span class="pill">abstract excerpt</span>') +
     '<div class="summary">' + summaryHtml(a.summary) + '</div>' +
     '</div>';
 }
@@ -951,6 +954,11 @@ def run_digest(cfg: dict) -> dict:
         log.info(
             "Relevance purge: %d -> %d articles", before_purge, len(state["articles"])
         )
+    # Refresh fallback (non-LLM) summaries so that presentation changes
+    # also apply to articles stored by earlier runs.
+    for a in state["articles"]:
+        if not a.get("summarized") and a.get("abstract"):
+            a["summary"] = fallback_summary(a)
     state["generated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     state["retention_days"] = cfg["site"]["retention_days"]
     state["watch_links"] = cfg["watch_links"]
