@@ -54,6 +54,10 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "min_score": 5,
         # Skip studies that concern only children/adolescents.
         "exclude_child_adolescent": True,
+        # Preclinical animal studies are included when their title is
+        # clearly anchored in psychiatry (drug/disorder), capped per run.
+        "include_preclinical": True,
+        "max_preclinical_per_run": 3,
     },
     "llm": {
         "api_key": "",              # better: env MISTRAL_API_KEY
@@ -161,6 +165,13 @@ DEFAULT_CONFIG: dict[str, Any] = {
             "adherence", "discontinuation", "relapse", "maintenance treatment",
             "prevention", "suicide risk", "screening", "prediction model",
             "mortality", "cardiometabolic", "long-acting injectable",
+            # diagnosis terms: only matter after the title gate has passed,
+            # and help descriptive/epidemiological clinical studies reach
+            # the inclusion threshold.
+            "depression", "depressive", "anxiety", "schizophrenia",
+            "bipolar", "suicide", "suicidal", "psychosis", "insomnia",
+            "ptsd", "adhd", "obsessive", "trauma", "traumatic",
+            "substance use", "overdose", "withdrawal",
         ],
         "journal_bonus": 4,
         "guideline_bonus": 6,
@@ -453,6 +464,16 @@ _AGE_TITLE_RE = re.compile(
 )
 _AGE_MESH = {"child", "child, preschool", "adolescent", "infant"}
 _ANCHOR_RE_CACHE: dict[str, "re.Pattern"] = {}
+_PRECLINICAL_RE = re.compile(
+    r"\b(?:mice|mouse|rats?|rodents?|animal model|in vivo|preclinical"
+    r"|non-?human primates?|macaques?|zebrafish)\b",
+    re.IGNORECASE,
+)
+
+
+def is_preclinical(article: dict) -> bool:
+    """True if the title signals an animal / preclinical study."""
+    return bool(_PRECLINICAL_RE.search(article.get("title") or ""))
 # Age words followed by one of these describe adults (e.g. "childhood
 # trauma in adults", "adolescent-onset psychosis"), not child studies.
 _AGE_KEEP_RE = re.compile(
@@ -464,6 +485,8 @@ _AGE_KEEP_RE = re.compile(
 
 def is_child_article(article: dict) -> bool:
     """True if the study concerns only minors (title terms or MeSH age tags)."""
+    if is_preclinical(article):
+        return False  # age words about animals are not pediatric studies
     title = article.get("title") or ""
     for m in _AGE_TITLE_RE.finditer(title):
         if not _AGE_KEEP_RE.match(title, m.end()):
@@ -860,10 +883,24 @@ def run_digest(cfg: dict) -> dict:
             log.warning("MISTRAL_API_KEY not set — using abstract excerpts instead.")
         budget = cfg["llm"].get("max_summaries_per_run", 25)
         min_score = cfg["pubmed"].get("min_score", 0)
+        preclinical_budget = cfg["pubmed"].get("max_preclinical_per_run", 3)
         today = datetime.now(timezone.utc).date().isoformat()
         for art in fresh:
             score = score_article(art, cfg)
-            if score < min_score or not is_relevant(art, cfg):
+            if is_preclinical(art):
+                # Preclinical work is admitted only when its title is
+                # clearly anchored in psychiatry, and only a few per run;
+                # its score is raised to the summary threshold so that it
+                # also receives an LLM interpretation.
+                if not cfg["pubmed"].get("include_preclinical", False):
+                    stats["skipped"] = stats.get("skipped", 0) + 1
+                    continue
+                if not is_relevant(art, cfg) or preclinical_budget <= 0:
+                    stats["skipped"] = stats.get("skipped", 0) + 1
+                    continue
+                preclinical_budget -= 1
+                score = max(score, cfg["llm"].get("min_score_for_summary", 6))
+            elif score < min_score or not is_relevant(art, cfg):
                 stats["skipped"] = stats.get("skipped", 0) + 1
                 continue
             summary, summarized = "", 0
