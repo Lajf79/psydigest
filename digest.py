@@ -164,24 +164,38 @@ DEFAULT_CONFIG: dict[str, Any] = {
         ],
         "journal_bonus": 4,
         "guideline_bonus": 6,
-        # A stored article must mention at least one of these terms —
-        # keeps non-psychiatric noise (e.g. generic RCTs or meta-analyses)
-        # out of the digest regardless of its methodological score.
+        # An article is stored only if its TITLE mentions one of these
+        # psychiatric anchors (disorders, drugs, scales, treatments).
+        # Matching only inside the abstract is not enough — passing
+        # mentions of "depression" let non-psychiatric papers (e.g. a
+        # melioidosis case report) slip through.
         "relevance_anchors": [
-            "psychiatr", "mental health", "mental disorder", "mental illness",
-            "neuropsychiatr", "depression", "depressive", "bipolar",
-            "schizophreni", "psychosis", "psychotic", "anxiety", "obsessive",
-            "ocd", "ptsd", "post-traumatic", "trauma", "suicide", "suicidal",
+            "psychiatr", "neuropsychiatr", "psychosis", "psychotic",
+            "schizophreni", "hallucination", "delusion", "mania", "hypomania",
+            "bipolar", "depression", "depressive", "mood disorder",
+            "affective disorder", "mdd", "anxiety", "obsessive", "ocd",
+            "ptsd", "post-traumatic", "trauma", "suicide", "suicidal",
             "self-harm", "adhd", "attention deficit", "autism", "autistic",
-            "substance use", "alcohol", "opioid", "cannabis", "nicotine",
-            "eating disorder", "anorexia", "bulimia", "binge",
-            "personality disorder", "insomnia", "antipsychotic",
-            "antidepressant", "psychotherapy", "electroconvulsive",
-            "ketamine", "esketamine", "clozapine", "lithium",
-            "psychopharmacol", "transcranial magnetic stimulation",
-            "hallucination", "delusion", "mania", "hypomania",
-            "mood disorder", "affective disorder", "mdd",
+            "personality disorder", "eating disorder", "anorexia", "bulimia",
+            "binge", "insomnia", "mental health", "mental disorder",
+            "mental illness", "substance use", "substance abuse", "addiction",
+            "alcohol", "cannabis", "nicotine",
+            "opioid use disorder", "opioid dependen", "opioid agonist",
+            "opioid withdrawal", "opioid overdose", "opioid misuse",
+            "opiate", "heroin", "buprenorphine", "methadone", "naltrexone",
+            "naloxone", "medication-assisted",
+            "antipsychotic", "antidepressant", "psychopharmacol", "clozapine",
+            "lithium", "ketamine", "esketamine", "aripiprazole", "olanzapine",
+            "quetiapine", "risperidone", "haloperidol", "fluoxetine",
+            "sertraline", "escitalopram", "paroxetine", "venlafaxine",
+            "duloxetine", "mirtazapine", "bupropion", "buspirone",
+            "vortioxetine", "brexpiprazole", "cariprazine", "lurasidone",
+            "lamotrigine", "valproate", "methylphenidate", "lisdexamfetamine",
+            "modafinil", "benzodiazepine", "psilocybin", "mdma",
+            "psychotherapy", "cbt", "cognitive behavio", "electroconvulsive",
+            "transcranial magnetic stimulation", "tms", "deep brain stimulation",
             "severe mental illness",
+            "phq", "madrs", "panss", "ymrs", "gad-7",
         ],
     },
     "watch_links": [
@@ -438,26 +452,56 @@ _AGE_TITLE_RE = re.compile(
     re.IGNORECASE,
 )
 _AGE_MESH = {"child", "child, preschool", "adolescent", "infant"}
+_ANCHOR_RE_CACHE: dict[str, "re.Pattern"] = {}
+# Age words followed by one of these describe adults (e.g. "childhood
+# trauma in adults", "adolescent-onset psychosis"), not child studies.
+_AGE_KEEP_RE = re.compile(
+    r"\s*-?\s*(?:onset|trauma|maltreatment|abuse|adversity|experiences"
+    r"|cancer|leukemia|survivors?)\b",
+    re.IGNORECASE,
+)
 
 
 def is_child_article(article: dict) -> bool:
     """True if the study concerns only minors (title terms or MeSH age tags)."""
-    if _AGE_TITLE_RE.search(article.get("title") or ""):
-        return True
+    title = article.get("title") or ""
+    for m in _AGE_TITLE_RE.finditer(title):
+        if not _AGE_KEEP_RE.match(title, m.end()):
+            return True
     mesh = {m.lower() for m in (article.get("mesh") or [])}
     return bool(mesh & _AGE_MESH) and "adult" not in mesh
 
 
 def is_relevant(article: dict, cfg: dict) -> bool:
-    """Relevance gate: must mention a psychiatric anchor and — if the
-    reader only wants adult psychiatry — not be a children-only study."""
-    anchors = cfg["scoring"].get("relevance_anchors") or []
-    text = f"{article.get('title', '')} {article.get('abstract', '')}".lower()
-    if anchors and not any(a in text for a in anchors):
-        return False
+    """Relevance gate.
+
+    The TITLE must contain a psychiatric anchor term (disorder, drug,
+    scale or treatment). A psychiatric study virtually always names its
+    subject in the title; conversely, non-psychiatric papers that merely
+    mention "depression" or "anxiety" once in the abstract are excluded,
+    as are e.g. opioid-for-pain papers that never reference opioid use
+    disorders."""
     if cfg["pubmed"].get("exclude_child_adolescent", False) and is_child_article(article):
         return False
-    return True
+    anchors = cfg["scoring"].get("relevance_anchors") or []
+    if not anchors:
+        return True
+    title = article.get("title") or ""
+    return any(_anchor_pattern(a).search(title) for a in anchors)
+
+
+def _anchor_pattern(anchor: str) -> "re.Pattern":
+    """Short anchors (ocd, mdd, cbt, tms, phq...) must match as whole
+    words so they never hit inside unrelated terms; longer anchors are
+    matched as case-insensitive substrings."""
+    pat = _ANCHOR_RE_CACHE.get(anchor)
+    if pat is None:
+        if len(anchor) <= 4:
+            pat = re.compile(r"\b" + re.escape(anchor) + r"\b", re.IGNORECASE)
+        else:
+            pat = re.compile(re.escape(anchor), re.IGNORECASE)
+        _ANCHOR_RE_CACHE[anchor] = pat
+    return pat
 
 
 # ---------------------------------------------------------------------------
