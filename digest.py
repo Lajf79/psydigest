@@ -62,7 +62,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "llm": {
         "api_key": "",              # better: env MISTRAL_API_KEY
         "model": "mistral-small-latest",
-        "min_score_for_summary": 6,
+        "min_score_for_summary": 5,
         "max_summaries_per_run": 25,
     },
     "site": {
@@ -875,6 +875,7 @@ def run_digest(cfg: dict) -> dict:
     stats["found"] = len(pmid_category)
 
     new_pmids = [p for p in pmid_category if p not in known]
+    budget = cfg["llm"].get("max_summaries_per_run", 25)
     if new_pmids:
         try:
             fresh = client.fetch_details(new_pmids)
@@ -884,7 +885,6 @@ def run_digest(cfg: dict) -> dict:
         fresh.sort(key=lambda a: score_article(a, cfg), reverse=True)
         if not llm.enabled:
             log.warning("MISTRAL_API_KEY not set — using abstract excerpts instead.")
-        budget = cfg["llm"].get("max_summaries_per_run", 25)
         min_score = cfg["pubmed"].get("min_score", 0)
         preclinical_budget = cfg["pubmed"].get("max_preclinical_per_run", 3)
         today = datetime.now(timezone.utc).date().isoformat()
@@ -902,12 +902,12 @@ def run_digest(cfg: dict) -> dict:
                     stats["skipped"] = stats.get("skipped", 0) + 1
                     continue
                 preclinical_budget -= 1
-                score = max(score, cfg["llm"].get("min_score_for_summary", 6))
+                score = max(score, cfg["llm"].get("min_score_for_summary", 5))
             elif score < min_score or not is_relevant(art, cfg):
                 stats["skipped"] = stats.get("skipped", 0) + 1
                 continue
             summary, summarized = "", 0
-            if art["abstract"] and score >= cfg["llm"].get("min_score_for_summary", 6):
+            if art["abstract"] and score >= cfg["llm"].get("min_score_for_summary", 5):
                 if llm.enabled and budget > 0:
                     try:
                         summary = llm.summarize(art)
@@ -937,6 +937,29 @@ def run_digest(cfg: dict) -> dict:
                 }
             )
             stats["new"] += 1
+
+    # Backfill: spend leftover summary budget on older stored articles
+    # that never received an LLM summary (e.g. stored before the summary
+    # threshold was lowered), highest relevance first, capped per run.
+    if llm.enabled and budget > 0:
+        backlog = [
+            a for a in state["articles"]
+            if not a.get("summarized") and a.get("abstract")
+            and a.get("score", 0) >= cfg["llm"].get("min_score_for_summary", 5)
+        ]
+        backlog.sort(key=lambda a: a.get("score", 0), reverse=True)
+        for a in backlog[:10]:
+            if budget <= 0:
+                break
+            try:
+                a["summary"] = llm.summarize(a)
+                a["summarized"] = 1
+                budget -= 1
+                stats["summarized"] += 1
+                stats["backfilled"] = stats.get("backfilled", 0) + 1
+            except Exception as exc:
+                log.error("Backfill summary failed for PMID %s: %s", a.get("pmid"), exc)
+                break
 
     # Newest first, then apply retention window
     state["articles"].sort(key=lambda a: (a.get("added", ""), a.get("score", 0)), reverse=True)
