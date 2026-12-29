@@ -18,6 +18,8 @@ pubmed:
   guideline_days_back: 30
   min_score: 5                      # articles scoring below are never stored
   exclude_child_adolescent: true    # skip studies only about minors
+  include_preclinical: true         # animal studies with clearly psychiatric titles
+  max_preclinical_per_run: 3        # cap so the clinical focus is preserved
 
 llm:
   model: mistral-small-latest
