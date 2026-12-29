@@ -23,7 +23,8 @@ pubmed:
 
 llm:
   model: mistral-small-latest
-  min_score_for_summary: 6     # relevance score needed for an LLM summary
+  min_score_for_summary: 5     # matches the storage threshold: every
+                              # stored article qualifies for a summary
   max_summaries_per_run: 25    # daily LLM budget (cost control)
 
 # PubMed queries — any valid PubMed syntax works (MeSH, [tiab], [ta], boolean).
