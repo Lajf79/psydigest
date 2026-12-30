@@ -82,8 +82,8 @@ function summaryHtml(s) {
   for (let line of String(s).split('\n')) {
     line = line.trim();
     if (!line) continue;
-    const m = line.match(/^(BACKGROUND|FINDINGS|INTERPRETATION|CLINICAL RELEVANCE)\s*:\s*(.+)$/i);
-    if (m) out.push('<p><b>' + m[1].toUpperCase() + ':</b> ' + esc(m[2]) + '</p>');
+    const m = line.match(/^([A-Z][A-Z &\-/]{2,40})\s*:\s*(.+)$/);
+    if (m) out.push('<p><b>' + esc(m[1]) + ':</b> ' + esc(m[2]) + '</p>');
     else out.push('<p>' + esc(line) + '</p>');
   }
   return out.join('');
@@ -97,6 +97,7 @@ function card(a) {
     '<span class="meta">' + esc(a.authors) + (a.journal ? ' · ' + esc(a.journal) : '') +
     (date ? ' · ' + esc(date) : '') + '</span><br>' +
     '<span class="tag">' + tag + '</span> <span class="pill">relevance ' + a.score + '</span>' +
+    (a.summarized ? '' : ' <span class="pill">abstract excerpt</span>') +
     '<div class="summary">' + summaryHtml(a.summary) + '</div>' +
     '</div>';
 }
